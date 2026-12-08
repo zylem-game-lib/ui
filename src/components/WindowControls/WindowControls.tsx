@@ -1,10 +1,15 @@
 import { Show } from 'solid-js';
 import ChevronDown from 'lucide-solid/icons/chevron-down';
+import ChevronLeft from 'lucide-solid/icons/chevron-left';
+import ChevronRight from 'lucide-solid/icons/chevron-right';
 import ChevronUp from 'lucide-solid/icons/chevron-up';
 import Settings from 'lucide-solid/icons/settings';
 import X from 'lucide-solid/icons/x';
 import { Dock } from '../../icons';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu';
+
+/** Direction the collapse chevron points toward when collapsing the panel. */
+export type CollapseDirection = 'vertical' | 'left' | 'right';
 
 /** Where a panel sits. `float` leaves it free of a dock edge. */
 export type DockPosition = 'left' | 'right' | 'top' | 'float' | 'bottom';
@@ -33,6 +38,8 @@ export interface WindowControlsProps {
   settingsLabel?: string | undefined;
   /** Show the "expand" collapse icon when the panel is collapsed. */
   collapsed?: boolean | undefined;
+  /** Direction the panel collapses toward: vertical (default), left, or right. */
+  collapseDirection?: CollapseDirection | undefined;
   /** Accessible label/title for the close button (default "Close panel"). */
   closeLabel?: string | undefined;
   /** Forwarded as data-testid on the close button. */
@@ -93,11 +100,28 @@ export function WindowControls(props: WindowControlsProps) {
             title={props.collapsed ? 'Expand panel' : 'Collapse panel'}
             onClick={() => props.onCollapse?.()}
           >
-            {props.collapsed ? (
-              <ChevronUp size={11} strokeWidth={2.5} aria-hidden="true" />
-            ) : (
-              <ChevronDown size={11} strokeWidth={2.5} aria-hidden="true" />
-            )}
+            {(() => {
+              const direction = props.collapseDirection ?? 'vertical';
+              if (direction === 'left') {
+                return props.collapsed ? (
+                  <ChevronRight size={11} strokeWidth={2.5} aria-hidden="true" />
+                ) : (
+                  <ChevronLeft size={11} strokeWidth={2.5} aria-hidden="true" />
+                );
+              }
+              if (direction === 'right') {
+                return props.collapsed ? (
+                  <ChevronLeft size={11} strokeWidth={2.5} aria-hidden="true" />
+                ) : (
+                  <ChevronRight size={11} strokeWidth={2.5} aria-hidden="true" />
+                );
+              }
+              return props.collapsed ? (
+                <ChevronUp size={11} strokeWidth={2.5} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={11} strokeWidth={2.5} aria-hidden="true" />
+              );
+            })()}
           </button>
         </Show>
         <Show when={props.onClose}>

@@ -299,6 +299,9 @@ export interface ClipBounds {
 }
 
 // @public
+export type CollapseDirection = 'vertical' | 'left' | 'right';
+
+// @public
 export function ColorPalette(props: ColorPaletteProps): JSX;
 
 // @public (undocumented)
@@ -1609,6 +1612,7 @@ export function TitleBar(props: TitleBarProps): JSX.Element;
 export interface TitleBarProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title' | 'onClose'>, WindowControlsProps {
     children?: JSX.Element;
     compact?: boolean;
+    controlsPosition?: 'start' | 'end' | undefined;
     draggable?: boolean;
     headingLevel?: HeadingLevel;
     // (undocumented)
@@ -1934,6 +1938,7 @@ export interface WindowControlsProps {
     closeLabel?: string | undefined;
     closeTestId?: string | undefined;
     collapsed?: boolean | undefined;
+    collapseDirection?: CollapseDirection | undefined;
     dock?: DockPosition | undefined;
     dockOptions?: readonly DockOption[] | undefined;
     // (undocumented)

@@ -70,6 +70,7 @@ export { Separator, type SeparatorProps } from './Separator/Separator';
 // Composites
 export {
   WindowControls,
+  type CollapseDirection,
   type DockOption,
   type DockPosition,
   type WindowControlsProps,

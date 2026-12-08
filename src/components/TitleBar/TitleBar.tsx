@@ -13,6 +13,8 @@ export interface TitleBarProps
   compact?: boolean;
   /** Show grab cursor for draggable bars. */
   draggable?: boolean;
+  /** Place window controls at the start (left) or end (right, default) of the bar. */
+  controlsPosition?: 'start' | 'end' | undefined;
   /** Extra content placed between the title and window controls. */
   children?: JSX.Element;
 }
@@ -27,12 +29,14 @@ export function TitleBar(props: TitleBarProps) {
     'headingLevel',
     'compact',
     'draggable',
+    'controlsPosition',
     'children',
     'onClose',
     'onCollapse',
     'onSettings',
     'settingsLabel',
     'collapsed',
+    'collapseDirection',
     'closeLabel',
     'closeTestId',
     'dock',
@@ -51,26 +55,32 @@ export function TitleBar(props: TitleBarProps) {
       .filter(Boolean)
       .join(' ');
 
+  const controls = () => (
+    <WindowControls
+      onClose={local.onClose}
+      onCollapse={local.onCollapse}
+      onSettings={local.onSettings}
+      settingsLabel={local.settingsLabel}
+      collapsed={local.collapsed}
+      collapseDirection={local.collapseDirection}
+      closeLabel={local.closeLabel}
+      closeTestId={local.closeTestId}
+      dock={local.dock}
+      dockOptions={local.dockOptions}
+      onDock={local.onDock}
+    />
+  );
+
   return (
     <div class={classes()} {...rest}>
+      <Show when={local.controlsPosition === 'start'}>{controls()}</Show>
       <Show when={local.title}>
         <Heading level={local.headingLevel ?? 2} class="zylem-titlebar-title">
           {local.title}
         </Heading>
       </Show>
       {local.children}
-      <WindowControls
-        onClose={local.onClose}
-        onCollapse={local.onCollapse}
-        onSettings={local.onSettings}
-        settingsLabel={local.settingsLabel}
-        collapsed={local.collapsed}
-        closeLabel={local.closeLabel}
-        closeTestId={local.closeTestId}
-        dock={local.dock}
-        dockOptions={local.dockOptions}
-        onDock={local.onDock}
-      />
+      <Show when={local.controlsPosition !== 'start'}>{controls()}</Show>
     </div>
   );
 }

@@ -2,7 +2,8 @@ import { fireEvent, render } from '@solidjs/testing-library';
 import { createSignal } from 'solid-js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { WindowControls, type DockPosition } from '../src/components/WindowControls/WindowControls';
+import { TitleBar } from '../src/components/TitleBar/TitleBar';
+import { WindowControls, type CollapseDirection, type DockPosition } from '../src/components/WindowControls/WindowControls';
 import { LayerProvider } from '../src/layers';
 
 afterEach(() => {
@@ -101,5 +102,49 @@ describe('WindowControls dock', () => {
 
     fireEvent.pointerUp(items[2]!, { button: 0 });
     expect(onDock).toHaveBeenCalledWith('right');
+  });
+});
+
+describe('WindowControls collapse direction', () => {
+  it('renders left/right chevrons when collapseDirection is horizontal', () => {
+    const [collapsed, setCollapsed] = createSignal(false);
+    const [direction, setDirection] = createSignal<CollapseDirection>('left');
+
+    const { container } = render(() => (
+      <WindowControls
+        collapsed={collapsed()}
+        collapseDirection={direction()}
+        onCollapse={() => setCollapsed(!collapsed())}
+      />
+    ));
+
+    const iconClass = () =>
+      container.querySelector('.zylem-window-control--collapse svg')?.getAttribute('class') ?? '';
+
+    expect(iconClass()).toContain('lucide-chevron-left');
+    setCollapsed(true);
+    expect(iconClass()).toContain('lucide-chevron-right');
+
+    setDirection('right');
+    setCollapsed(false);
+    expect(iconClass()).toContain('lucide-chevron-right');
+    setCollapsed(true);
+    expect(iconClass()).toContain('lucide-chevron-left');
+  });
+
+  it('places WindowControls before the title when TitleBar controlsPosition is start', () => {
+    const { container } = render(() => (
+      <TitleBar
+        compact
+        title="Sidepanel"
+        controlsPosition="start"
+        collapseDirection="right"
+        onCollapse={() => {}}
+      />
+    ));
+
+    const bar = container.querySelector('.zylem-titlebar')!;
+    expect(bar.firstElementChild?.classList.contains('zylem-window-controls')).toBe(true);
+    expect(bar.lastElementChild?.classList.contains('zylem-titlebar-title')).toBe(true);
   });
 });

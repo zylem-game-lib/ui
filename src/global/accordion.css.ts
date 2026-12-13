@@ -8,6 +8,7 @@ import { vars } from '../theme.css';
  */
 globalStyle('.zylem-accordion', {
   color: vars.colors.text,
+  background: 'rgba(13, 21, 32, 0.9)',
   display: 'flex',
   flexDirection: 'column',
   height: '100%',
@@ -26,7 +27,8 @@ globalStyle('.accordion-header', {
 
 globalStyle('.accordion-item', {
   position: 'relative',
-  borderBottom: '1px solid rgba(97, 166, 232, 0.22)',
+  background: 'rgba(14, 23, 35, 0.88)',
+  borderBottom: '1px solid rgba(97, 166, 232, 0.24)',
   display: 'flex',
   flexDirection: 'column',
   minHeight: 0,
@@ -53,7 +55,7 @@ globalStyle('.accordion-trigger', {
   alignItems: 'center',
   gap: vars.spacing.sm,
   border: 'none',
-  background: 'transparent',
+  background: 'rgba(18, 29, 44, 0.95)',
   color: vars.colors.text,
   fontFamily: vars.typography.fontFamily,
   fontSize: vars.typography.fontSize,
@@ -65,11 +67,12 @@ globalStyle('.accordion-trigger', {
 });
 
 globalStyle('.accordion-trigger:hover', {
-  background: 'rgba(97, 166, 232, 0.08)',
+  background: 'rgba(26, 43, 64, 0.97)',
 });
 
 globalStyle('.accordion-trigger[data-expanded]', {
-  background: 'rgba(97, 166, 232, 0.12)',
+  background:
+    'linear-gradient(180deg, rgba(29, 49, 74, 0.97), rgba(19, 34, 53, 0.97))',
   color: '#F4FAFF',
 });
 
@@ -81,6 +84,7 @@ globalStyle('.accordion-content', {
   overflowY: 'auto',
   flex: 1,
   minHeight: 0,
+  background: 'rgba(11, 18, 28, 0.86)',
   transition: 'height 0.3s ease',
 });
 

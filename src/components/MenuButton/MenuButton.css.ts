@@ -120,12 +120,5 @@ globalStyle('.zylem-menu-button__compass', {
 globalStyle('.zylem-menu-button__compass-row, .zylem-menu-button__compass-square', {
 	display: 'grid',
 	gap: vars.spacing.xs,
-});
-
-globalStyle('.zylem-menu-button__compass-row', {
-	gridTemplateColumns: 'repeat(2, auto)',
-});
-
-globalStyle('.zylem-menu-button__compass-square', {
 	gridTemplateColumns: 'repeat(3, auto)',
 });

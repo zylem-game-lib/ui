@@ -4,6 +4,7 @@ import {
   FreePerspective,
   GameCamera,
   Perspective,
+  SideviewPerspective,
   ViewBottom,
   ViewIsoLeftBottom,
   ViewIsoLeftTop,
@@ -16,8 +17,8 @@ import {
 import { MenuButton, type MenuButtonProps } from '../MenuButton/MenuButton';
 import { ToolbarButton } from '../ToolbarButton/ToolbarButton';
 
-/** Game and perspective sit above the cube. The square is row-major. */
-const HEADER = ['game', 'perspective'] as const;
+/** Game and projection choices sit above the cube. The square is row-major. */
+const HEADER = ['game', 'front', 'perspective'] as const;
 const SQUARE = [
   'iso-left-top',
   'top',
@@ -36,6 +37,7 @@ export type CameraToggleId = (typeof CAMERA_TOGGLE_IDS)[number];
 
 const VIEWS: Record<CameraToggleId, { label: string; icon: Component<{ class?: string }> }> = {
   game: { label: 'Game camera', icon: GameCamera },
+  front: { label: 'Front', icon: SideviewPerspective },
   perspective: { label: 'Perspective', icon: Perspective },
   'iso-left-top': { label: 'Iso left/top', icon: ViewIsoLeftTop },
   top: { label: 'Top', icon: ViewTop },
@@ -66,7 +68,7 @@ export interface CameraToggleProps {
 /**
  * One camera button. The face is the current view. The chevron opens a square:
  * free camera in the middle, orthographic views on the edges, isometric views
- * on the corners, with the game camera and perspective on the row above.
+ * on the corners, with the game camera, front and perspective on the row above.
  */
 export function CameraToggle(props: CameraToggleProps) {
   const current = () => VIEWS[props.value] ?? VIEWS.game;

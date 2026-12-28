@@ -11,6 +11,7 @@ afterEach(() => {
 
 const LABELS: Record<CameraToggleId, string> = {
   game: 'Game camera',
+  front: 'Front',
   perspective: 'Perspective',
   'iso-left-top': 'Iso left/top',
   top: 'Top',
@@ -41,7 +42,8 @@ describe('CameraToggle', () => {
     for (const id of CAMERA_TOGGLE_IDS) {
       expect(panel?.querySelector(`[aria-label="${LABELS[id]}"]`)).not.toBeNull();
     }
-    expect(CAMERA_TOGGLE_IDS).toHaveLength(11);
+    expect(CAMERA_TOGGLE_IDS).toHaveLength(12);
+    expect(panel?.querySelector('button[aria-label="Front"]')).not.toBeNull();
   });
 
   it('selects a view and closes the cube', () => {

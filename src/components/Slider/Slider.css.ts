@@ -89,3 +89,37 @@ globalStyle('.zylem-slider-thumb-input', {
   whiteSpace: 'nowrap',
   border: 0,
 });
+
+globalStyle('.zylem-slider-field', {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: vars.spacing.sm,
+  minWidth: 0,
+});
+
+globalStyle('.zylem-slider-field-header', {
+  display: 'flex',
+  alignItems: 'center',
+  gap: vars.spacing.sm,
+});
+
+globalStyle('.zylem-slider-field-input', {
+  flex: '0 0 76px',
+});
+
+globalStyle('.zylem-slider-field-unit', {
+  color: vars.colors.textSecondary,
+  fontFamily: vars.typography.fontFamilyMono,
+  fontSize: '12px',
+});
+
+globalStyle('.zylem-slider-field-preview', {
+  display: 'flex',
+  marginInlineStart: 'auto',
+});
+
+// Leave room for the thumb beyond either end of the track.
+globalStyle('.zylem-slider-field > .zylem-slider-root', {
+  boxSizing: 'border-box',
+  padding: '5px 8px',
+});

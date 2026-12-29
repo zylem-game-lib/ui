@@ -33,6 +33,7 @@ export { Select, type SelectProps, type SelectOption } from './Select/Select';
 export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
 export { Switch, type SwitchProps } from './Switch/Switch';
 export { Slider, type SliderProps } from './Slider/Slider';
+export { SliderField, type SliderFieldProps } from './Slider/SliderField';
 export {
   Tabs,
   TabsList,

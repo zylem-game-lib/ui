@@ -171,7 +171,7 @@ export const CAMERA_ICONS: readonly [{
 }];
 
 // @public (undocumented)
-export const CAMERA_TOGGLE_IDS: readonly ["game", "perspective", "iso-left-top", "top", "iso-right-top", "left", "free", "right", "iso-left-bottom", "bottom", "iso-right-bottom"];
+export const CAMERA_TOGGLE_IDS: readonly ["game", "front", "perspective", "iso-left-top", "top", "iso-right-top", "left", "free", "right", "iso-left-bottom", "bottom", "iso-right-bottom"];
 
 // @public
 export const CAMERA_VIEWS: readonly [{
@@ -1221,6 +1221,32 @@ export const SideviewPerspective: Component<ZylemIconProps>;
 
 // @public
 export function Slider(props: SliderProps): JSX;
+
+// @public
+export function SliderField(props: SliderFieldProps): JSX.Element;
+
+// @public (undocumented)
+export interface SliderFieldProps {
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    label: string;
+    // (undocumented)
+    maxValue?: number;
+    // (undocumented)
+    minValue?: number;
+    // (undocumented)
+    onChange: (value: number) => void;
+    preview?: JSX.Element;
+    // (undocumented)
+    step?: number;
+    // (undocumented)
+    unit?: string;
+    // (undocumented)
+    value: number;
+}
 
 // @public (undocumented)
 export interface SliderProps {

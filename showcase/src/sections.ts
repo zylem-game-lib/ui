@@ -78,7 +78,7 @@ export const SECTIONS: ShowcaseSection[] = [
     id: 'toggles',
     label: 'Toggles & Sliders',
     group: 'Controls',
-    tags: ['Checkbox', 'Switch', 'Slider'],
+    tags: ['Checkbox', 'Switch', 'Slider', 'SliderField'],
     component: Toggles,
   },
   {

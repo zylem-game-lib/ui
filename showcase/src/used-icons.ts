@@ -19,6 +19,8 @@ import Crosshair from 'lucide-solid/icons/crosshair';
 import Cylinder from 'lucide-solid/icons/cylinder';
 import Eraser from 'lucide-solid/icons/eraser';
 import FastForward from 'lucide-solid/icons/fast-forward';
+import FileOutput from 'lucide-solid/icons/file-output';
+import FolderOpen from 'lucide-solid/icons/folder-open';
 import Ghost from 'lucide-solid/icons/ghost';
 import Globe from 'lucide-solid/icons/globe';
 import Grid2x2 from 'lucide-solid/icons/grid-2x2';
@@ -32,6 +34,7 @@ import Magnet from 'lucide-solid/icons/magnet';
 import Map from 'lucide-solid/icons/map';
 import Menu from 'lucide-solid/icons/menu';
 import MousePointer from 'lucide-solid/icons/mouse-pointer';
+import Move from 'lucide-solid/icons/move';
 import Move3d from 'lucide-solid/icons/move-3d';
 import MoveRight from 'lucide-solid/icons/move-right';
 import PaintBucket from 'lucide-solid/icons/paint-bucket';
@@ -51,6 +54,7 @@ import Repeat from 'lucide-solid/icons/repeat';
 import Rewind from 'lucide-solid/icons/rewind';
 import Rotate3d from 'lucide-solid/icons/rotate-3d';
 import RotateCcw from 'lucide-solid/icons/rotate-ccw';
+import Save from 'lucide-solid/icons/save';
 import Scale3d from 'lucide-solid/icons/scale-3d';
 import Scissors from 'lucide-solid/icons/scissors';
 import Search from 'lucide-solid/icons/search';
@@ -101,6 +105,8 @@ export const USED_LUCIDE_ICONS: readonly UsedIcon[] = [
   { name: 'cylinder', label: 'Cylinder', Icon: Cylinder },
   { name: 'eraser', label: 'Eraser', Icon: Eraser },
   { name: 'fast-forward', label: 'Fast Forward', Icon: FastForward },
+  { name: 'file-output', label: 'File Output', Icon: FileOutput },
+  { name: 'folder-open', label: 'Folder Open', Icon: FolderOpen },
   { name: 'ghost', label: 'Ghost', Icon: Ghost },
   { name: 'globe', label: 'Globe', Icon: Globe },
   { name: 'grid-2x2', label: 'Grid 2x2', Icon: Grid2x2 },
@@ -114,6 +120,7 @@ export const USED_LUCIDE_ICONS: readonly UsedIcon[] = [
   { name: 'map', label: 'Map', Icon: Map },
   { name: 'menu', label: 'Menu', Icon: Menu },
   { name: 'mouse-pointer', label: 'Mouse Pointer', Icon: MousePointer },
+  { name: 'move', label: 'Move', Icon: Move },
   { name: 'move-3d', label: 'Move 3d', Icon: Move3d },
   { name: 'move-right', label: 'Move Right', Icon: MoveRight },
   { name: 'paint-bucket', label: 'Paint Bucket', Icon: PaintBucket },
@@ -133,6 +140,7 @@ export const USED_LUCIDE_ICONS: readonly UsedIcon[] = [
   { name: 'rewind', label: 'Rewind', Icon: Rewind },
   { name: 'rotate-3d', label: 'Rotate 3d', Icon: Rotate3d },
   { name: 'rotate-ccw', label: 'Rotate Ccw', Icon: RotateCcw },
+  { name: 'save', label: 'Save', Icon: Save },
   { name: 'scale-3d', label: 'Scale 3d', Icon: Scale3d },
   { name: 'scissors', label: 'Scissors', Icon: Scissors },
   { name: 'search', label: 'Search', Icon: Search },

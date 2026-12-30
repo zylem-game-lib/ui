@@ -1,7 +1,7 @@
 import { Button as KButton } from '@kobalte/core';
 import ChevronDown from 'lucide-solid/icons/chevron-down';
 import ChevronRight from 'lucide-solid/icons/chevron-right';
-import { type JSX, Show, splitProps } from 'solid-js';
+import { children, type JSX, Show, splitProps } from 'solid-js';
 
 /**
  * Tile scale. `md` is the compact rail tile; `lg` and `xl` are the extra
@@ -59,6 +59,8 @@ export function ToolboxButton(props: ToolboxButtonProps) {
 export interface ToolboxGridProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Optional uppercase caption above the grid, e.g. `Current tools`. */
   label?: string;
+  /** Controls beside the label, independent of the disclosure button. */
+  headerActions?: JSX.Element;
   /** Columns in the grid. Defaults to 2. */
   columns?: number;
   /**
@@ -79,6 +81,7 @@ export interface ToolboxGridProps extends JSX.HTMLAttributes<HTMLDivElement> {
 export function ToolboxGrid(props: ToolboxGridProps) {
   const [local, rest] = splitProps(props, [
     'label',
+    'headerActions',
     'columns',
     'size',
     'collapsible',
@@ -93,6 +96,7 @@ export function ToolboxGrid(props: ToolboxGridProps) {
     ...(typeof local.style === 'object' ? local.style : {}),
   });
   const collapsed = () => local.collapsible === true && local.collapsed === true;
+  const actions = children(() => local.headerActions);
   return (
     <div
       class={local.class ? `zylem-toolbox-grid ${local.class}` : 'zylem-toolbox-grid'}
@@ -102,30 +106,35 @@ export function ToolboxGrid(props: ToolboxGridProps) {
       style={style()}
       {...rest}
     >
-      <Show when={local.label}>
-        <Show
-          when={local.collapsible}
-          fallback={
-            <span class="zylem-toolbox-grid-label" aria-hidden="true">
-              {local.label}
-            </span>
-          }
-        >
-          <button
-            type="button"
-            class="zylem-toolbox-grid-label zylem-toolbox-grid-disclosure"
-            aria-expanded={!collapsed()}
-            onClick={() => local.onCollapsedChange?.(!collapsed())}
-          >
+      <Show when={local.label || actions()}>
+        <div class="zylem-toolbox-grid-header">
+          <Show when={local.label}>
             <Show
-              when={collapsed()}
-              fallback={<ChevronDown size={12} strokeWidth={2.5} aria-hidden="true" />}
+              when={local.collapsible}
+              fallback={
+                <span class="zylem-toolbox-grid-label" aria-hidden="true">
+                  {local.label}
+                </span>
+              }
             >
-              <ChevronRight size={12} strokeWidth={2.5} aria-hidden="true" />
+              <button
+                type="button"
+                class="zylem-toolbox-grid-label zylem-toolbox-grid-disclosure"
+                aria-expanded={!collapsed()}
+                onClick={() => local.onCollapsedChange?.(!collapsed())}
+              >
+                <Show
+                  when={collapsed()}
+                  fallback={<ChevronDown size={12} strokeWidth={2.5} aria-hidden="true" />}
+                >
+                  <ChevronRight size={12} strokeWidth={2.5} aria-hidden="true" />
+                </Show>
+                {local.label}
+              </button>
             </Show>
-            {local.label}
-          </button>
-        </Show>
+          </Show>
+          {actions()}
+        </div>
       </Show>
       <Show when={!collapsed()}>
         <div class="zylem-toolbox-grid-items">{local.children}</div>

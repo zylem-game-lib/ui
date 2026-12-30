@@ -185,6 +185,112 @@ body {
   flex-wrap: nowrap;
 }
 
+/* Project wizard */
+.project-wizard-demo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--zylem-spacing-lg);
+  overflow-wrap: anywhere;
+}
+
+.project-wizard {
+  height: min(450px, 100%);
+}
+
+.project-wizard .zylem-wizard-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zylem-spacing-lg);
+}
+
+.project-wizard h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.project-templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: var(--zylem-spacing-lg);
+}
+
+.project-templates .zylem-card-title {
+  margin-top: var(--zylem-spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-templates svg {
+  color: #87f3a1;
+}
+
+.project-templates .zylem-card-description,
+.project-review span {
+  color: #adbed0;
+}
+
+.project-templates .zylem-card-media,
+.project-review img {
+  aspect-ratio: 2;
+}
+
+.project-review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--zylem-spacing-xl);
+}
+
+.project-review img {
+  width: min(235px, 100%);
+  border-radius: var(--zylem-radius-control);
+}
+
+.project-review > div {
+  flex: 1 1 260px;
+  overflow-wrap: anywhere;
+}
+
+.project-review h4 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.project-review p {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 675px) {
+  .project-wizard {
+    height: min(530px, 100%);
+  }
+
+  .project-templates {
+    grid-template-columns: 1fr;
+    gap: var(--zylem-spacing-sm);
+  }
+
+  .project-templates .zylem-card {
+    display: grid;
+    grid-template-columns: min(34%, 132px) 1fr;
+    column-gap: var(--zylem-spacing-md);
+    padding: var(--zylem-spacing-sm);
+  }
+
+  .project-templates .zylem-card-media {
+    grid-row: span 2;
+    align-self: center;
+    min-height: 0;
+  }
+
+  .project-templates .zylem-card-title {
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
 /* Sprite editor / director / toolbox demos */
 .sprite-new-card {
   display: flex;

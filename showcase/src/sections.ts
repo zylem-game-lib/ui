@@ -1,17 +1,21 @@
 import type { Component } from 'solid-js';
 import type { PickerItem } from '../../src/components';
 import { Accordion } from './sections/Accordion';
+import { AssetControls } from './sections/AssetControls';
 import { Buttons } from './sections/Buttons';
 import { Checkbox } from './sections/Checkbox';
+import { CodeTools } from './sections/CodeTools';
 import { Colors } from './sections/Colors';
 import { Console } from './sections/Console';
 import { DetachedPanel } from './sections/DetachedPanel';
 import { Director } from './sections/Director';
+import { EditorViews } from './sections/EditorViews';
 import { Entities } from './sections/Entities';
 import { FloatingPanel } from './sections/FloatingPanel';
 import { HyperGlass } from './sections/HyperGlass';
 import { Icons } from './sections/Icons';
 import { Inputs } from './sections/Inputs';
+import { InspectorControls } from './sections/InspectorControls';
 import { Layering } from './sections/Layering';
 import { Menu } from './sections/Menu';
 import { MenubarSection } from './sections/Menubar';
@@ -28,6 +32,7 @@ import { Toggles } from './sections/Toggles';
 import { Toolbar } from './sections/Toolbar';
 import { Toolbox } from './sections/Toolbox';
 import { Typography } from './sections/Typography';
+import { Workspace } from './sections/Workspace';
 
 /** One showcase page: its sidebar link, extra search terms, and the section it renders. */
 export interface ShowcaseSection extends PickerItem {
@@ -93,10 +98,10 @@ export const SECTIONS: ShowcaseSection[] = [
     id: 'overlays',
     label: 'Overlays',
     group: 'Overlays',
-    tags: ['Tooltip', 'DropdownMenu', 'Dialog', 'ConfirmDialog', 'Progress'],
+    tags: ['Tooltip', 'DropdownMenu', 'Dialog', 'ConfirmDialog', 'WizardDialog', 'New project', 'Progress'],
     component: Overlays,
   },
-  { id: 'menubar', label: 'Menubar', group: 'Overlays', tags: ['menu bar'], component: MenubarSection },
+  { id: 'menubar', label: 'Menubar', group: 'Overlays', tags: ['menu bar', 'MenuTab', 'mode tabs'], component: MenubarSection },
   {
     id: 'layering',
     label: 'Layering & Portals',
@@ -146,6 +151,42 @@ export const SECTIONS: ShowcaseSection[] = [
   },
   { id: 'console', label: 'Console', group: 'Editor', tags: ['log'], component: Console },
   { id: 'entities', label: 'Entities', group: 'Editor', tags: ['entity grid'], component: Entities },
+
+  {
+    id: 'inspector-controls',
+    label: 'Inspector Controls',
+    group: 'Creator',
+    tags: ['Button', 'DropdownMenu', 'Accordion', 'ToolboxGrid', 'SidebarItem', 'Field', 'SegmentedControl', 'AnchorGrid'],
+    component: InspectorControls,
+  },
+  {
+    id: 'asset-controls',
+    label: 'Asset Controls',
+    group: 'Creator',
+    tags: ['ColorField', 'ColorPalette', 'Swatch', 'virtualized grid', 'FilePicker', 'ThumbTile', 'ThumbGrid', 'ToolButton'],
+    component: AssetControls,
+  },
+  {
+    id: 'workspace',
+    label: 'Workspace',
+    group: 'Creator',
+    tags: ['SplitPane', 'DragGrid', 'DropOverlay', 'LoadingOverlay', 'AudioPreview', 'Panel inset', 'Badge recency'],
+    component: Workspace,
+  },
+  {
+    id: 'code-tools',
+    label: 'Code Tools',
+    group: 'Creator',
+    tags: ['SearchResults', 'Minimap', 'Snippet', 'copy', 'highlight'],
+    component: CodeTools,
+  },
+  {
+    id: 'editor-views',
+    label: 'Editor Views',
+    group: 'Creator',
+    tags: ['Viewport', 'OverlayCanvas', 'CompareView', 'GraphCanvas', 'GraphNode', 'zoom', 'pan'],
+    component: EditorViews,
+  },
 
   {
     id: 'sprite-editor',

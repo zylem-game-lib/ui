@@ -1,10 +1,11 @@
-import { createSignal } from 'solid-js';
-import { Menubar, type MenubarMenuConfig } from '../../../src/components';
+import { createSignal, For } from 'solid-js';
+import { Menubar, MenuTab, Separator, type MenubarMenuConfig } from '../../../src/components';
 
 const STAGES = ['Title', 'Overworld', 'Boss arena'];
 
 /** Desktop menu bar as Creator's shell uses it: mode menus with a checked stage. */
 export function MenubarSection() {
+  const [mode, setMode] = createSignal('Game');
   const [stage, setStage] = createSignal(1);
   const [gridOn, setGridOn] = createSignal(true);
   const [last, setLast] = createSignal('none');
@@ -57,10 +58,27 @@ export function MenubarSection() {
     <div class="section" id="menubar">
       <h2>Menubar</h2>
       <p class="code-label">
-        Flat triggers; open one and slide across to the others. Rows with <code>checked</code>
-        get a check column. Last action: {last()}
+        Choose a mode to see how <code>MenuTab</code> marks the current page. Open File
+        and move across the other menus to switch dropdowns. Last action was {last()}.
       </p>
-      <div class="demo-container" style={{ 'align-self': 'flex-start' }}>
+      <div class="demo-container demo-row" style={{ 'align-self': 'flex-start', 'align-items': 'center' }}>
+        <div role="group" aria-label="Project modes">
+          <For each={['Game', 'Code', 'Art']}>
+            {(name) => (
+              <MenuTab
+                href="#menubar"
+                current={mode() === name}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setMode(name);
+                }}
+              >
+                {name}
+              </MenuTab>
+            )}
+          </For>
+        </div>
+        <Separator orientation="vertical" />
         <Menubar menus={menus} aria-label="Showcase menus" />
       </div>
     </div>

@@ -70,12 +70,17 @@ export interface SidebarItemProps
   extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
   /** The current item; exposed as `aria-current="true"`. */
   active?: boolean;
+  /** Independent row actions, such as Duplicate and Delete. */
+  actions?: JSX.Element;
+  /** Number of indentation guides before the item. Top-level items use zero. */
+  depth?: number;
   children?: JSX.Element;
 }
 
 export function SidebarItem(props: SidebarItemProps) {
-  const [local, rest] = splitProps(props, ['active', 'children', 'class']);
-  return (
+  const [local, rest] = splitProps(props, ['active', 'children', 'class', 'actions', 'depth']);
+  const depth = () => Math.max(0, Math.floor(local.depth ?? 0));
+  const item = (
     <button
       type="button"
       class={local.class ? `sidebar-item ${local.class}` : 'sidebar-item'}
@@ -83,8 +88,16 @@ export function SidebarItem(props: SidebarItemProps) {
       aria-current={local.active ? 'true' : undefined}
       {...rest}
     >
+      <Show when={depth()}>
+        <span class="sidebar-item-guides" aria-hidden="true" style={{ width: `${depth()}rem` }} />
+      </Show>
       {local.children}
     </button>
+  );
+  return (
+    <Show when={local.actions} fallback={item}>
+      {(actions) => <div class="sidebar-item-row">{item}{actions()}</div>}
+    </Show>
   );
 }
 

@@ -10,8 +10,26 @@ globalStyle('.zylem-palette', {
   gap: vars.spacing.sm,
 });
 
+globalStyle('.zylem-palette-grid', {
+  display: 'block',
+  minHeight: 0,
+  overflowY: 'auto',
+  overflowX: 'hidden',
+  overscrollBehavior: 'contain',
+  scrollbarGutter: 'stable',
+  overflowAnchor: 'none',
+});
+
+globalStyle('.zylem-palette-rows', {
+  position: 'absolute',
+  insetInline: 0,
+  display: 'grid',
+  placeItems: 'center',
+});
+
 globalStyle('.zylem-swatch', {
   boxSizing: 'border-box',
+  display: 'inline-block',
   width: TILE_SIZE,
   height: TILE_SIZE,
   flex: 'none',
@@ -20,23 +38,24 @@ globalStyle('.zylem-swatch', {
   cursor: 'pointer',
   borderRadius: vars.radii.control,
   border: '1px solid rgba(150, 210, 255, 0.4)',
-  background: 'var(--zylem-swatch-color, transparent)',
+  vars: { '--zylem-pixel-grid-cell': '5px' },
+  background: `linear-gradient(var(--zylem-swatch-color, transparent), var(--zylem-swatch-color, transparent)), ${checkerBackground}`,
   boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 1px 3px rgba(0,0,0,0.4)',
   transition: `transform ${vars.motion.fast} ${vars.motion.easeOut}, box-shadow ${vars.motion.fast} ${vars.motion.easeOut}`,
 });
 
-globalStyle('.zylem-swatch[data-transparent]', {
-  vars: { '--zylem-pixel-grid-cell': '5px' },
-  background: checkerBackground,
+globalStyle('span.zylem-swatch', {
+  cursor: 'default',
 });
 
-globalStyle('.zylem-swatch:hover:not([disabled])', {
+globalStyle('button.zylem-swatch:hover:not([disabled])', {
   transform: 'translateY(-1px)',
   boxShadow: `inset 0 1px 0 rgba(255,255,255,0.3), 0 2px 6px rgba(0,0,0,0.45), ${vars.effects.glowPrimary}`,
 });
 
 globalStyle('.zylem-swatch:focus-visible', {
-  outline: 'none',
+  outline: `2px solid ${vars.colors.on}`,
+  outlineOffset: '1px',
   boxShadow: vars.effects.focusRing,
 });
 

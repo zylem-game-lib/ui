@@ -13,6 +13,9 @@ export interface AddTileProps {
    */
   variant?: AddTileVariant;
   onClick?: (event: MouseEvent) => void;
+  /** For grids that manage a single tab stop across tiles and swatches. */
+  tabIndex?: number;
+  onFocus?: (event: FocusEvent) => void;
   disabled?: boolean;
   class?: string;
 }
@@ -34,6 +37,8 @@ export function AddTile(props: AddTileProps) {
       aria-label={showsLabel() ? undefined : label()}
       title={variant() === 'square' ? label() : undefined}
       disabled={props.disabled}
+      tabIndex={props.tabIndex}
+      onFocus={props.onFocus}
       onClick={props.onClick}
     >
       <Plus class="zylem-icon zylem-add-tile-icon" aria-hidden="true" />

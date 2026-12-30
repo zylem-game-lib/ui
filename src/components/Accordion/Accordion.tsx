@@ -1,12 +1,14 @@
 import { Accordion as KAccordion } from '@kobalte/core';
 import ChevronDown from 'lucide-solid/icons/chevron-down';
-import { For } from 'solid-js';
+import { For, Show } from 'solid-js';
 import type { JSX } from 'solid-js';
 import { headingTag, type HeadingLevel } from '../shared/Heading';
 
 export interface AccordionItemConfig {
   id: string;
   title: JSX.Element;
+  /** Controls beside the heading that remain available while collapsed. */
+  actions?: JSX.Element;
   content: () => JSX.Element;
 }
 
@@ -51,12 +53,17 @@ export function Accordion(props: AccordionProps) {
       <For each={props.items}>
         {(item) => (
           <KAccordion.Item value={item.id} class="accordion-item">
-            <KAccordion.Header as={headingTag(props.headingLevel ?? 3)} class="accordion-header">
-              <KAccordion.Trigger class="accordion-trigger">
-                {item.title}
-                <ChevronDown class="accordion-chevron" aria-hidden="true" />
-              </KAccordion.Trigger>
-            </KAccordion.Header>
+            <div class="accordion-header-row">
+              <KAccordion.Header as={headingTag(props.headingLevel ?? 3)} class="accordion-header">
+                <KAccordion.Trigger class="accordion-trigger">
+                  {item.title}
+                  <ChevronDown class="accordion-chevron" aria-hidden="true" />
+                </KAccordion.Trigger>
+              </KAccordion.Header>
+              <Show when={item.actions}>
+                {(actions) => <div class="accordion-actions">{actions()}</div>}
+              </Show>
+            </div>
             <KAccordion.Content
               class={
                 props.contentClass

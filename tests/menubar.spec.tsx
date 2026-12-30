@@ -1,7 +1,7 @@
 import { render } from '@solidjs/testing-library';
 import { createSignal } from 'solid-js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Menubar } from '../src/components/Menubar/Menubar';
+import { Menubar, MenuTab } from '../src/components/Menubar/Menubar';
 import { LayerProvider } from '../src/layers';
 import { afterListenersAttach } from './helpers/shadow-root';
 
@@ -10,6 +10,29 @@ afterEach(() => {
 });
 
 describe('Menubar', () => {
+  it('keeps page tabs as links and removes the destination while disabled', () => {
+    const [disabled, setDisabled] = createSignal(true);
+    const [current, setCurrent] = createSignal(false);
+    const select = vi.fn((event: MouseEvent) => event.preventDefault());
+    const { getByRole } = render(() => (
+      <MenuTab href="/art" current={current()} disabled={disabled()} onClick={select}>Art</MenuTab>
+    ));
+    const tab = getByRole('link', { name: 'Art' });
+    expect(tab.hasAttribute('href')).toBe(false);
+    expect(tab.getAttribute('aria-disabled')).toBe('true');
+    tab.click();
+    expect(select).not.toHaveBeenCalled();
+    setDisabled(false);
+    expect(tab.getAttribute('href')).toBe('/art');
+    expect(tab.hasAttribute('aria-current')).toBe(false);
+    tab.click();
+    expect(select).toHaveBeenCalledOnce();
+    setCurrent(true);
+    expect(tab.getAttribute('aria-current')).toBe('page');
+    setDisabled(true);
+    expect(tab.hasAttribute('aria-current')).toBe(false);
+  });
+
   it('renders a trigger per menu and opens one on click', async () => {
     const onSave = vi.fn();
     const { container } = render(() => (

@@ -15,6 +15,8 @@ export type DialogSize = 'md' | 'lg' | 'fullscreen';
 export interface DialogProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Set false to hide the close button and prevent Escape and backdrop dismissal. */
+  dismissible?: boolean;
   title?: JSX.Element;
   /** Secondary line under the title. Describes the dialog unless `aria-describedby` says otherwise. */
   subtitle?: JSX.Element;
@@ -83,7 +85,9 @@ function DialogWindow(props: DialogProps) {
   let disposed = false;
   let pressedBackdrop = false;
 
-  const close = () => props.onOpenChange?.(false);
+  const close = () => {
+    if (props.dismissible !== false) props.onOpenChange?.(false);
+  };
   // Outside the card means on the dialog itself or on the positioner filling it.
   const isBackdrop = (target: EventTarget | null | undefined) =>
     target === dialog || target === dialog.firstElementChild;
@@ -117,6 +121,7 @@ function DialogWindow(props: DialogProps) {
     <dialog
       ref={dialog}
       class="zylem-dialog"
+      closedby={props.dismissible === false ? 'none' : undefined}
       role={props.role}
       aria-labelledby={props.title ? titleId : undefined}
       aria-label={props['aria-label']}
@@ -158,7 +163,10 @@ function DialogWindow(props: DialogProps) {
             <Show when={props.headerExtra}>
               <div class="zylem-dialog-header-extra">{props.headerExtra}</div>
             </Show>
-            <WindowControls onClose={close} closeLabel="Close dialog" />
+            <WindowControls
+              onClose={props.dismissible === false ? undefined : close}
+              closeLabel="Close dialog"
+            />
           </div>
           <div class={props.bodyClass ? `zylem-dialog-body ${props.bodyClass}` : 'zylem-dialog-body'}>
             {props.children}

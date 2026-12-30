@@ -4,6 +4,34 @@ import type { JSX } from 'solid-js';
 import { createDismissGuard, useLayer } from '../../layers';
 import { MenuItems, type DropdownMenuItemConfig } from '../DropdownMenu/DropdownMenu';
 
+export interface MenuTabProps {
+  href: string;
+  current?: boolean;
+  disabled?: boolean;
+  onClick?: (event: MouseEvent) => void;
+  children: JSX.Element;
+}
+
+/** A page link beside a desktop menu. The router owns the current page. */
+export function MenuTab(props: MenuTabProps) {
+  return (
+    <a
+      class="zylem-menu-tab"
+      href={props.disabled ? undefined : props.href}
+      role={props.disabled ? 'link' : undefined}
+      aria-disabled={props.disabled || undefined}
+      aria-current={props.current && !props.disabled ? 'page' : undefined}
+      data-disabled={props.disabled ? '' : undefined}
+      onClick={(event) => {
+        if (props.disabled) event.preventDefault();
+        else props.onClick?.(event);
+      }}
+    >
+      {props.children}
+    </a>
+  );
+}
+
 export interface MenubarMenuConfig {
   id: string;
   label: JSX.Element;

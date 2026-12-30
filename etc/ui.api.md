@@ -13,6 +13,7 @@ export function Accordion(props: AccordionProps): JSX.Element;
 
 // @public (undocumented)
 export interface AccordionItemConfig {
+    actions?: JSX.Element;
     // (undocumented)
     content: () => JSX.Element;
     // (undocumented)
@@ -54,11 +55,30 @@ export interface AddTileProps {
     label?: string;
     // (undocumented)
     onClick?: (event: MouseEvent) => void;
+    // (undocumented)
+    onFocus?: (event: FocusEvent) => void;
+    tabIndex?: number;
     variant?: AddTileVariant;
 }
 
 // @public (undocumented)
 export type AddTileVariant = 'square' | 'tall' | 'fill';
+
+// @public
+export function AnchorGrid(props: AnchorGridProps): JSX;
+
+// @public (undocumented)
+export interface AnchorGridProps {
+    // (undocumented)
+    'aria-label'?: string;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    onChange: (anchor: ScreenAnchor) => void;
+    value: ScreenAnchor | null;
+}
 
 // @public
 export function arcPath(cx: number, cy: number, radius: number, from: number, to: number): string;
@@ -76,6 +96,22 @@ export const ART_TOOLS: readonly ArtTool[];
 export type ArtTool = 'pencil' | 'fill' | 'eraser' | 'rectangle' | 'ellipse' | 'select' | 'eyedropper' | 'move';
 
 // @public
+export function AudioPreview(props: AudioPreviewProps): JSX;
+
+// @public (undocumented)
+export interface AudioPreviewProps {
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    label?: string;
+    peaks?: ArrayLike<number> | undefined;
+    // (undocumented)
+    preload?: 'none' | 'metadata' | 'auto';
+    // (undocumented)
+    src: string;
+}
+
+// @public
 export function Badge(props: BadgeProps): JSX.Element;
 
 // @public (undocumented)
@@ -84,6 +120,7 @@ export interface BadgeProps {
     children: JSX.Element;
     // (undocumented)
     class?: string;
+    recency?: 'day' | 'week' | 'month' | 'year';
     // (undocumented)
     tone?: BadgeTone;
 }
@@ -111,14 +148,21 @@ export type BuildLabelProps = BuildLabelModel;
 export function Button(props: ButtonProps): JSX.Element;
 
 // @public (undocumented)
-export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
+export type ButtonProps = {
+    variant?: ButtonVariant | undefined;
+    size?: ButtonSize | undefined;
     icon?: JSX.Element | undefined;
+} & ((JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
+    as?: 'button';
     on?: boolean | undefined;
-    // (undocumented)
-    size?: ButtonSize;
-    // (undocumented)
-    variant?: ButtonVariant;
-}
+    download?: never;
+    href?: never;
+}) | (Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, 'download'> & {
+    as: 'a';
+    download?: string | boolean | undefined;
+    disabled?: boolean | undefined;
+    on?: never;
+}));
 
 // @public (undocumented)
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
@@ -302,19 +346,67 @@ export interface ClipBounds {
 export type CollapseDirection = 'vertical' | 'left' | 'right';
 
 // @public
+export function ColorField(props: ColorFieldProps): JSX;
+
+// @public (undocumented)
+export interface ColorFieldProps {
+    // (undocumented)
+    'aria-label'?: string;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    error?: string;
+    // (undocumented)
+    label?: string;
+    // (undocumented)
+    name?: string;
+    onChange?: (value: string) => void;
+    value: string;
+}
+
+// @public
 export function ColorPalette(props: ColorPaletteProps): JSX;
 
 // @public (undocumented)
 export interface ColorPaletteProps {
     // (undocumented)
+    'aria-label'?: string;
+    // (undocumented)
     class?: string;
     // (undocumented)
     colors: readonly string[];
+    height?: number | string;
     includeTransparent?: boolean;
+    layout?: 'row' | 'grid';
     onAdd?: () => void;
     // (undocumented)
     onSelect?: (color: string) => void;
+    resetKey?: string | number;
     value?: string;
+    virtualized?: boolean;
+}
+
+// @public
+export function CompareView(props: CompareViewProps): JSX.Element;
+
+// @public (undocumented)
+export interface CompareViewProps extends Omit<ViewportProps, 'children' | 'overlay'> {
+    // (undocumented)
+    after: JSX.Element;
+    // (undocumented)
+    afterLabel?: string;
+    // (undocumented)
+    before: JSX.Element;
+    // (undocumented)
+    beforeLabel?: string;
+    // (undocumented)
+    defaultSplit?: number;
+    diff?: JSX.Element;
+    // (undocumented)
+    onSplitChange?: (percent: number) => void;
+    split?: number;
 }
 
 // @public (undocumented)
@@ -368,6 +460,21 @@ export function createDismissGuard(): DismissGuard;
 export function createZylemIcon(name: string, iconNode: IconNode, options?: ZylemIconOptions): Component<ZylemIconProps>;
 
 // @public
+export interface CustomArtTool {
+    // (undocumented)
+    icon: Component<{
+        class: string;
+        'data-tool': string;
+    }>;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    label: string;
+    // (undocumented)
+    shortcut?: string;
+}
+
+// @public
 export function Dialog(props: DialogProps): JSX.Element;
 
 // @public (undocumented)
@@ -378,6 +485,7 @@ export interface DialogProps {
     // (undocumented)
     children: JSX.Element;
     class?: string;
+    dismissible?: boolean;
     footer?: JSX.Element;
     headerExtra?: JSX.Element;
     // (undocumented)
@@ -426,6 +534,28 @@ export interface DockOption {
 export type DockPosition = 'left' | 'right' | 'top' | 'float' | 'bottom';
 
 // @public
+export function DragGrid<T>(props: DragGridProps<T>): JSX.Element;
+
+// @public (undocumented)
+export interface DragGridProps<T> {
+    // (undocumented)
+    children: (item: T, index: Accessor<number>) => JSX.Element;
+    // (undocumented)
+    class?: string;
+    columns?: number;
+    // (undocumented)
+    itemLabel: (item: T) => string;
+    // (undocumented)
+    items: readonly T[];
+    // (undocumented)
+    label: string;
+    // (undocumented)
+    onDragEnd?: () => void;
+    onDragStart?: (item: T, event: DragEvent) => void;
+    onReorder: (from: number, to: number) => void;
+}
+
+// @public
 export function DropdownMenu(props: DropdownMenuProps): JSX.Element;
 
 // @public (undocumented)
@@ -456,6 +586,32 @@ export interface DropdownMenuProps {
     trigger: JSX.Element;
     triggerClass?: string;
     triggerLabel?: string;
+    // (undocumented)
+    triggerSize?: ButtonSize;
+    // (undocumented)
+    triggerVariant?: ButtonVariant;
+}
+
+// @public
+export function DropOverlay(props: DropOverlayProps): JSX.Element;
+
+// @public (undocumented)
+export interface DropOverlayProps {
+    active: boolean;
+    // (undocumented)
+    children?: JSX.Element;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    dropEffect?: 'copy' | 'move' | 'link';
+    // (undocumented)
+    onDragEnter?: (event: DragEvent) => void;
+    // (undocumented)
+    onDragLeave?: (event: DragEvent) => void;
+    // (undocumented)
+    onDragOver?: (event: DragEvent) => void;
+    // (undocumented)
+    onDrop: (event: DragEvent) => void;
 }
 
 // @public
@@ -474,6 +630,50 @@ export interface EmptyStateProps {
 
 // @public
 export function ensureLayerContainer(node: Node | null | undefined): HTMLElement;
+
+// @public
+export function Field(props: FieldProps): JSX.Element;
+
+// @public (undocumented)
+export interface FieldProps {
+    'aria-label'?: string | undefined;
+    // (undocumented)
+    children: JSX.Element;
+    // (undocumented)
+    class?: string | undefined;
+    // (undocumented)
+    error?: string | undefined;
+    // (undocumented)
+    label?: string | undefined;
+}
+
+// @public
+export function FilePicker(props: FilePickerProps): JSX.Element;
+
+// @public (undocumented)
+export interface FilePickerApi {
+    open: () => void;
+}
+
+// @public (undocumented)
+export type FilePickerProps = {
+    label: string;
+    accept?: string;
+    disabled?: boolean;
+    class?: string;
+    as?: 'button' | 'tile' | 'hidden';
+    apiRef?: (api: FilePickerApi) => void;
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    icon?: JSX.Element;
+    tileVariant?: AddTileVariant;
+} & ({
+    multiple?: false;
+    onPick: (file: File) => void;
+} | {
+    multiple: true;
+    onPick: (files: File[]) => void;
+});
 
 // @public
 export function filterItems<T extends PickerItem>(items: T[], query: string): T[];
@@ -564,6 +764,25 @@ export const FreePerspective: Component<ZylemIconProps>;
 export const GameCamera: Component<ZylemIconProps>;
 
 // @public
+export function GraphCanvas(props: GraphCanvasProps): JSX.Element;
+
+// @public (undocumented)
+export interface GraphCanvasProps extends ViewportProps {
+    links?: JSX.Element;
+}
+
+// @public
+export function GraphNode(props: GraphNodeProps): JSX.Element;
+
+// @public (undocumented)
+export interface GraphNodeProps extends ViewportPoint {
+    // (undocumented)
+    children: JSX.Element;
+    // (undocumented)
+    class?: string;
+}
+
+// @public
 export function groupItems<T extends PickerItem>(items: T[]): PickerGroup<T>[];
 
 // @public
@@ -574,7 +793,7 @@ export type IconComponent = Component<JSX.SvgSVGAttributes<SVGSVGElement>>;
 
 // @public
 export type IconNode = [
-elementName: 'rect' | 'path' | 'circle' | 'g',
+elementName: 'rect' | 'path' | 'circle' | 'ellipse' | 'g',
 attributes: Record<string, string>,
 children?: IconNode
 ][];
@@ -701,6 +920,17 @@ export interface LayerScopeProps {
 export type LayerTier = 'base' | 'panel' | 'modal' | 'popover' | 'tooltip' | 'menu';
 
 // @public
+export function LoadingOverlay(props: LoadingOverlayProps): JSX.Element;
+
+// @public (undocumented)
+export interface LoadingOverlayProps {
+    // (undocumented)
+    children?: JSX.Element;
+    // (undocumented)
+    class?: string;
+}
+
+// @public
 export function majorTickTimes(options: RulerTickOptions): number[];
 
 // @public
@@ -758,6 +988,43 @@ export interface MenuButtonProps {
 export function MenuItems(props: {
     items: DropdownMenuItemConfig[];
 }): JSX.Element;
+
+// @public
+export function MenuTab(props: MenuTabProps): JSX.Element;
+
+// @public (undocumented)
+export interface MenuTabProps {
+    // (undocumented)
+    children: JSX.Element;
+    // (undocumented)
+    current?: boolean;
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    href: string;
+    // (undocumented)
+    onClick?: (event: MouseEvent) => void;
+}
+
+// @public
+export function Minimap(props: MinimapProps): JSX.Element;
+
+// @public (undocumented)
+export interface MinimapProps {
+    // (undocumented)
+    'aria-label'?: string;
+    children: JSX.Element;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    clientHeight: number;
+    onActivate?: (offset: number) => void;
+    // (undocumented)
+    onScrollTo: (top: number) => void;
+    scrollHeight: number;
+    // (undocumented)
+    scrollTop: number;
+}
 
 // @public
 export function MixerStrip(props: MixerStripProps): JSX;
@@ -852,6 +1119,42 @@ export interface NumberFieldProps {
 }
 
 // @public
+export function OverlayCanvas(props: OverlayCanvasProps): JSX.Element;
+
+// @public (undocumented)
+export interface OverlayCanvasProps {
+    // (undocumented)
+    'aria-label'?: string;
+    children?: JSX.Element;
+    // (undocumented)
+    class?: string;
+    handles?: readonly OverlayHandle[];
+    onCancel?: (id: string, origin: ViewportPoint, event: PointerEvent) => void;
+    onCommit?: (id: string, point: ViewportPoint, event: PointerEvent | KeyboardEvent) => void;
+    onMove?: (id: string, point: ViewportPoint, event: PointerEvent | KeyboardEvent) => void;
+    // (undocumented)
+    onSelect?: (id: string) => void;
+    onStart?: (id: string, origin: ViewportPoint, event: PointerEvent) => void;
+    // (undocumented)
+    selectedId?: string | undefined;
+    view?: ViewportTransform;
+}
+
+// @public (undocumented)
+export interface OverlayHandle extends ViewportPoint {
+    bounds?: {
+        width: number;
+        height: number;
+    };
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    id: string;
+    // (undocumented)
+    label: string;
+}
+
+// @public
 export function Panel(props: PanelProps): JSX.Element;
 
 // @public (undocumented)
@@ -863,6 +1166,7 @@ export interface PanelProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'ti
     flush?: boolean;
     headerActions?: JSX.Element;
     headingLevel?: HeadingLevel;
+    inset?: boolean;
     title?: JSX.Element;
     window?: boolean;
 }
@@ -1096,6 +1400,12 @@ export interface RulerTickOptions {
 export function rulerTicks(options: RulerTickOptions): RulerTick[];
 
 // @public
+export const SCREEN_ANCHORS: readonly ["top-left", "top-center", "top-right", "center-left", "center", "center-right", "bottom-left", "bottom-center", "bottom-right"];
+
+// @public (undocumented)
+export type ScreenAnchor = (typeof SCREEN_ANCHORS)[number];
+
+// @public
 export function ScrollArea(props: ScrollAreaProps): JSX.Element;
 
 // @public (undocumented)
@@ -1103,6 +1413,17 @@ export interface ScrollAreaProps extends JSX.HTMLAttributes<HTMLDivElement> {
     // (undocumented)
     children?: JSX.Element;
     direction?: 'vertical' | 'horizontal' | 'both';
+}
+
+// @public (undocumented)
+export interface SearchHit {
+    // (undocumented)
+    column?: number;
+    // (undocumented)
+    line: number;
+    ranges?: readonly (readonly [number, number])[];
+    // (undocumented)
+    text: string;
 }
 
 // @public
@@ -1125,6 +1446,66 @@ export interface SearchInputProps {
     value?: string;
 }
 
+// @public (undocumented)
+export interface SearchResultGroup {
+    // (undocumented)
+    label: string;
+    // (undocumented)
+    matches: readonly SearchHit[];
+}
+
+// @public
+export function SearchResults<G extends SearchResultGroup>(props: SearchResultsProps<G>): JSX.Element;
+
+// @public (undocumented)
+export interface SearchResultsProps<G extends SearchResultGroup = SearchResultGroup> {
+    // (undocumented)
+    'aria-label'?: string;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    fallback?: JSX.Element;
+    // (undocumented)
+    groups: readonly G[];
+    onBoundary?: (edge: 'start' | 'end') => void;
+    // (undocumented)
+    onSelect: (group: G, match: G['matches'][number]) => void;
+    ref?: (element: HTMLDivElement) => void;
+}
+
+// @public
+export function SegmentedControl<T extends string>(props: SegmentedControlProps<T>): JSX.Element;
+
+// @public (undocumented)
+export interface SegmentedControlProps<T extends string = string> {
+    // (undocumented)
+    'aria-label': string;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    onChange: (value: T) => void;
+    // (undocumented)
+    options: readonly SegmentedOption<T>[];
+    // (undocumented)
+    size?: Exclude<ButtonSize, 'icon'>;
+    // (undocumented)
+    value: T;
+}
+
+// @public (undocumented)
+export interface SegmentedOption<T extends string = string> {
+    // (undocumented)
+    disabled?: boolean;
+    // (undocumented)
+    icon?: JSX.Element;
+    // (undocumented)
+    label: string;
+    // (undocumented)
+    value: T;
+}
+
 // @public
 export function Select(props: SelectProps): JSX;
 
@@ -1145,6 +1526,8 @@ export interface SelectProps {
     class?: string;
     // (undocumented)
     disabled?: boolean;
+    // (undocumented)
+    error?: string | undefined;
     // (undocumented)
     label?: string;
     // (undocumented)
@@ -1189,9 +1572,11 @@ export const sidebarItemClass = "sidebar-item";
 
 // @public (undocumented)
 export interface SidebarItemProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
+    actions?: JSX.Element;
     active?: boolean;
     // (undocumented)
     children?: JSX.Element;
+    depth?: number;
 }
 
 // @public (undocumented)
@@ -1289,6 +1674,52 @@ export function snapSize(value: number, options: SnapOptions): number;
 export function snapTime(t: number, snap?: number): number;
 
 // @public
+export function Snippet(props: SnippetProps): JSX;
+
+// @public (undocumented)
+export interface SnippetProps {
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    copyable?: boolean;
+    // (undocumented)
+    defaultOpen?: boolean;
+    summary?: string;
+    // (undocumented)
+    value: string;
+}
+
+// @public
+export function SplitPane(props: SplitPaneProps): JSX.Element;
+
+// @public (undocumented)
+export interface SplitPaneProps {
+    // (undocumented)
+    children: JSX.Element;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    collapsed?: boolean;
+    // (undocumented)
+    defaultCollapsed?: boolean;
+    // (undocumented)
+    defaultWidth?: number;
+    // (undocumented)
+    maxWidth?: number;
+    // (undocumented)
+    minWidth?: number;
+    // (undocumented)
+    onCollapsedChange?: (collapsed: boolean) => void;
+    // (undocumented)
+    onWidthChange?: (width: number) => void;
+    // (undocumented)
+    rail: JSX.Element;
+    // (undocumented)
+    title: string;
+    width?: number;
+}
+
+// @public
 export const SPRITE_SIZE_PRESETS: readonly number[];
 
 // @public
@@ -1334,7 +1765,11 @@ export interface SwatchProps {
     // (undocumented)
     onClick?: (event: MouseEvent) => void;
     // (undocumented)
+    onFocus?: (event: FocusEvent) => void;
+    readOnly?: boolean;
+    // (undocumented)
     selected?: boolean;
+    tabIndex?: number;
 }
 
 // @public
@@ -1459,6 +1894,34 @@ export interface TextFieldProps {
     type?: string;
     // (undocumented)
     value?: string;
+}
+
+// @public
+export function ThumbGrid(props: ThumbGridProps): JSX.Element;
+
+// @public (undocumented)
+export interface ThumbGridProps extends JSX.HTMLAttributes<HTMLDivElement> {
+    children: JSX.Element;
+    columns?: number;
+}
+
+// @public
+export function ThumbTile(props: ThumbTileProps): JSX.Element;
+
+// @public (undocumented)
+export interface ThumbTileProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
+    badge?: JSX.Element;
+    // (undocumented)
+    caption?: JSX.Element;
+    children?: JSX.Element;
+    // (undocumented)
+    dirty?: boolean;
+    label: string;
+    // (undocumented)
+    selected?: boolean;
+    split?: boolean;
+    // (undocumented)
+    tooltip?: JSX.Element;
 }
 
 // @public
@@ -1754,6 +2217,7 @@ export interface ToolboxGridProps extends JSX.HTMLAttributes<HTMLDivElement> {
     collapsed?: boolean;
     collapsible?: boolean;
     columns?: number;
+    headerActions?: JSX.Element;
     label?: string;
     onCollapsedChange?: (collapsed: boolean) => void;
     size?: ToolboxSize;
@@ -1771,14 +2235,14 @@ export interface ToolButtonProps {
     class?: string;
     // (undocumented)
     disabled?: boolean;
-    label?: string;
+    label?: string | undefined;
     // (undocumented)
     onClick?: (event: MouseEvent) => void;
     // (undocumented)
     selected?: boolean;
     shortcut?: string;
     // (undocumented)
-    tool: ArtTool;
+    tool: ArtTool | CustomArtTool;
 }
 
 // @public
@@ -1898,6 +2362,9 @@ export function useLayer(tier: LayerTier, rank?: Accessor<number> | number): Res
 export function useTimeline(): TimelineContextValue;
 
 // @public
+export function useViewport(): ViewportApi;
+
+// @public
 export const ViewBottom: Component<ZylemIconProps>;
 
 // @public
@@ -1914,6 +2381,75 @@ export const ViewIsoRightTop: Component<ZylemIconProps>;
 
 // @public
 export const ViewLeft: Component<ZylemIconProps>;
+
+// @public
+export function Viewport(props: ViewportProps): JSX.Element;
+
+// @public (undocumented)
+export interface ViewportApi {
+    // (undocumented)
+    fit: () => void;
+    // (undocumented)
+    fromClient: (event: Pick<MouseEvent, 'clientX' | 'clientY'>) => ViewportPoint;
+    // (undocumented)
+    panBy: (dx: number, dy: number) => void;
+    // (undocumented)
+    size: Accessor<{
+        width: number;
+        height: number;
+    }>;
+    // (undocumented)
+    toContent: (point: ViewportPoint) => ViewportPoint;
+    // (undocumented)
+    toViewport: (point: ViewportPoint) => ViewportPoint;
+    // (undocumented)
+    view: Accessor<ViewportTransform>;
+    zoomAt: (zoom: number, anchor?: ViewportPoint) => void;
+}
+
+// @public (undocumented)
+export interface ViewportPoint {
+    // (undocumented)
+    x: number;
+    // (undocumented)
+    y: number;
+}
+
+// @public (undocumented)
+export interface ViewportProps {
+    // (undocumented)
+    'aria-label'?: string;
+    // (undocumented)
+    apiRef?: (api: ViewportApi) => void;
+    // (undocumented)
+    checker?: boolean;
+    children?: JSX.Element;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    height: number;
+    integerZoom?: boolean;
+    // (undocumented)
+    maxZoom?: number;
+    // (undocumented)
+    minZoom?: number;
+    onViewChange?: (view: ViewportTransform) => void;
+    overlay?: JSX.Element;
+    padding?: number;
+    pan?: 'drag' | 'middle' | false;
+    // (undocumented)
+    style?: JSX.CSSProperties;
+    view?: ViewportTransform;
+    // (undocumented)
+    wheelZoom?: boolean;
+    width: number;
+}
+
+// @public
+export interface ViewportTransform extends ViewportPoint {
+    // (undocumented)
+    zoom: number;
+}
 
 // @public
 export const ViewRight: Component<ZylemIconProps>;
@@ -1974,6 +2510,42 @@ export interface WindowControlsProps {
     onDock?: ((position: DockPosition) => void) | undefined;
     onSettings?: (() => void) | undefined;
     settingsLabel?: string | undefined;
+}
+
+// @public
+export function WizardDialog(props: WizardDialogProps): JSX.Element;
+
+// @public (undocumented)
+export interface WizardDialogProps {
+    busy?: boolean;
+    // (undocumented)
+    class?: string;
+    // (undocumented)
+    finishLabel?: string;
+    // (undocumented)
+    nextLabel?: string;
+    onFinish: () => void;
+    // (undocumented)
+    onOpenChange: (open: boolean) => void;
+    // (undocumented)
+    open: boolean;
+    // (undocumented)
+    size?: DialogSize;
+    // (undocumented)
+    steps: readonly WizardStep[];
+    // (undocumented)
+    subtitle?: JSX.Element;
+    // (undocumented)
+    title: JSX.Element;
+}
+
+// @public (undocumented)
+export interface WizardStep {
+    canAdvance?: () => boolean;
+    id: string;
+    // (undocumented)
+    label: string;
+    view: () => JSX.Element;
 }
 
 // @public (undocumented)

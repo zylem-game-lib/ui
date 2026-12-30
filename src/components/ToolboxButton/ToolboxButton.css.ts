@@ -163,7 +163,20 @@ globalStyle('.zylem-toolbox-grid', {
   minWidth: 0,
 });
 
-globalStyle('.zylem-toolbox-grid-label', artCaption);
+globalStyle('.zylem-toolbox-grid-header', {
+  display: 'flex',
+  justifyContent: 'flex-end',
+  alignItems: 'center',
+  gap: vars.spacing.xs,
+});
+
+globalStyle('.zylem-toolbox-grid-label', {
+  ...artCaption,
+  flex: 1,
+  minWidth: 0,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+});
 
 globalStyle('button.zylem-toolbox-grid-disclosure', {
   display: 'flex',

@@ -54,7 +54,13 @@ export {
   type DropdownMenuProps,
   type DropdownMenuItemConfig,
 } from './DropdownMenu/DropdownMenu';
-export { Menubar, type MenubarProps, type MenubarMenuConfig } from './Menubar/Menubar';
+export {
+  Menubar,
+  MenuTab,
+  type MenuTabProps,
+  type MenubarProps,
+  type MenubarMenuConfig,
+} from './Menubar/Menubar';
 export {
   Dialog,
   ConfirmDialog,
@@ -62,6 +68,11 @@ export {
   type DialogSize,
   type ConfirmDialogProps,
 } from './Dialog/Dialog';
+export {
+  WizardDialog,
+  type WizardDialogProps,
+  type WizardStep,
+} from './WizardDialog/WizardDialog';
 export { Progress, type ProgressProps } from './Progress/Progress';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge/Badge';
 export { Callout, type CalloutProps, type CalloutTone } from './Callout/Callout';
@@ -153,6 +164,7 @@ export {
   ART_TOOL_ICONS,
   ART_TOOL_LABELS,
   type ArtTool,
+  type CustomArtTool,
   type IconComponent,
   type ToolButtonProps,
 } from './ToolButton/ToolButton';
@@ -240,6 +252,69 @@ export {
   type TransportBarProps,
   type TransportTimeSignature,
 } from './TransportBar/TransportBar';
+
+// Inspector choices and field groups
+export { Field, type FieldProps } from './Field/Field';
+export {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedOption,
+} from './SegmentedControl/SegmentedControl';
+export {
+  AnchorGrid,
+  SCREEN_ANCHORS,
+  type ScreenAnchor,
+  type AnchorGridProps,
+} from './AnchorGrid/AnchorGrid';
+
+// Asset controls
+export { ColorField, type ColorFieldProps } from './ColorField/ColorField';
+export { FilePicker, type FilePickerApi, type FilePickerProps } from './FilePicker/FilePicker';
+export {
+  ThumbGrid,
+  ThumbTile,
+  type ThumbGridProps,
+  type ThumbTileProps,
+} from './ThumbGrid/ThumbGrid';
+
+// Workspace and previews
+export { SplitPane, type SplitPaneProps } from './SplitPane/SplitPane';
+export { DragGrid, type DragGridProps } from './DragGrid/DragGrid';
+export { DropOverlay, type DropOverlayProps } from './DropOverlay/DropOverlay';
+export { LoadingOverlay, type LoadingOverlayProps } from './LoadingOverlay/LoadingOverlay';
+export { AudioPreview, type AudioPreviewProps } from './AudioPreview/AudioPreview';
+
+// Code tools
+export {
+  SearchResults,
+  type SearchResultsProps,
+  type SearchHit,
+  type SearchResultGroup,
+} from './SearchResults/SearchResults';
+export { Snippet, type SnippetProps } from './Snippet/Snippet';
+export { Minimap, type MinimapProps } from './Minimap/Minimap';
+
+// Zoomable editor surfaces
+export {
+  Viewport,
+  useViewport,
+  type ViewportProps,
+  type ViewportApi,
+  type ViewportPoint,
+  type ViewportTransform,
+} from './Viewport/Viewport';
+export { CompareView, type CompareViewProps } from './CompareView/CompareView';
+export {
+  OverlayCanvas,
+  type OverlayCanvasProps,
+  type OverlayHandle,
+} from './OverlayCanvas/OverlayCanvas';
+export {
+  GraphCanvas,
+  GraphNode,
+  type GraphCanvasProps,
+  type GraphNodeProps,
+} from './GraphCanvas/GraphCanvas';
 
 // Camera icons (Lucide-shaped originals; also `@zylem/ui/icons`)
 export {

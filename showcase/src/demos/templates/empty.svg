@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80">
+  <defs>
+    <radialGradient id="sky" cy="65%" r="70%">
+      <stop stop-color="#1365a1"/>
+      <stop offset="1" stop-color="#071a38"/>
+    </radialGradient>
+    <pattern id="grid" x="0" y="4" width="32" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 8 16 0l16 8-16 8Z" fill="none" stroke="#6cdaff" stroke-width=".65"/>
+    </pattern>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".25" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity=".42"/>
+    </linearGradient>
+    <mask id="floor"><path fill="url(#fade)" d="M0 0h160v80H0z"/></mask>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#43f6ff"/>
+      <stop offset="1" stop-color="#128aff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h160v80H0z"/>
+  <path fill="url(#grid)" mask="url(#floor)" d="M0 0h160v80H0z"/>
+  <path fill="#061c52" opacity=".7" d="m60 60 20-10 20 10-20 10z"/>
+  <path fill="none" stroke="#5fe4ff" d="m63 60 17-8.5L97 60l-17 8.5z"/>
+  <g stroke="#beffff" stroke-linejoin="round">
+    <path fill="#82ffff" d="m60 23 20-10 20 10-20 10z"/>
+    <path fill="url(#face)" d="m60 23 20 10v22L60 45z"/>
+    <path fill="#1969e0" d="M80 33l20-10v22L80 55z"/>
+  </g>
+  <path fill="#bffaff" d="M38 30h2v-2h1v2h2v1h-2v2h-1v-2h-2zM110 17h2v-2h1v2h2v1h-2v2h-1v-2h-2zM89 41h2v2h-2z"/>
+  <path fill="#53daff" d="M48 46h2v2h-2zM56 14h2v2h-2zM119 36h2v2h-2zM111 48h3v3h-3z"/>
+</svg>

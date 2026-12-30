@@ -1,5 +1,5 @@
 import { Tooltip as KTooltip } from '@kobalte/core';
-import { Show, type JSX } from 'solid-js';
+import { Show, splitProps, type JSX } from 'solid-js';
 import { useLayer } from '../../layers';
 
 export interface TooltipProps {
@@ -9,6 +9,13 @@ export interface TooltipProps {
   children: JSX.Element;
   placement?: 'top' | 'bottom' | 'left' | 'right';
   openDelay?: number;
+}
+
+// Focus stays on the button or link. Forward its bubbling focus events to
+// Kobalte so keyboard users get the same tooltip without an extra tab stop.
+function TriggerSpan(props: JSX.HTMLAttributes<HTMLSpanElement>) {
+  const [focus, rest] = splitProps(props, ['onFocus', 'onBlur']);
+  return <span {...rest} onFocusIn={focus.onFocus} onFocusOut={focus.onBlur} />;
 }
 
 /**
@@ -25,7 +32,7 @@ export function Tooltip(props: TooltipProps) {
   return (
     <KTooltip.Root placement={props.placement} openDelay={props.openDelay ?? 400}>
       <KTooltip.Trigger
-        as="span"
+        as={TriggerSpan}
         ref={layer.anchorRef}
         style={{ display: 'flex', width: '100%', height: '100%', 'min-width': 0 }}
       >

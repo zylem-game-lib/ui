@@ -86,3 +86,25 @@ globalStyle('.sidebar-item[disabled], .sidebar-item[data-disabled]', {
   opacity: 0.45,
   cursor: 'not-allowed',
 });
+
+globalStyle('.sidebar-item-row', {
+  display: 'flex',
+  alignItems: 'center',
+  gap: vars.spacing.xs,
+  paddingInlineEnd: vars.spacing.xs,
+});
+
+globalStyle('.sidebar-item-row > .sidebar-item', {
+  flex: 1,
+  minWidth: 0,
+  overflow: 'hidden',
+  whiteSpace: 'nowrap',
+});
+
+globalStyle('.sidebar-item-guides', {
+  flexShrink: 0,
+  alignSelf: 'stretch',
+  marginBlock: `calc(-1 * ${vars.spacing.xs})`,
+  marginInlineEnd: `calc(-1 * ${vars.spacing.sm})`,
+  background: 'repeating-linear-gradient(to right, rgba(97, 166, 232, 0.28) 0 1px, transparent 1px 1rem)',
+});

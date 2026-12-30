@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80">
+  <defs>
+    <radialGradient id="sky" cx="65%" cy="38%" r="72%">
+      <stop stop-color="#8e41c2"/>
+      <stop offset=".55" stop-color="#402679"/>
+      <stop offset="1" stop-color="#110f39"/>
+    </radialGradient>
+    <linearGradient id="planet" x2=".3" y2="1">
+      <stop stop-color="#ffca89"/>
+      <stop offset=".45" stop-color="#fc6aaf"/>
+      <stop offset="1" stop-color="#8734ad"/>
+    </linearGradient>
+    <pattern id="stars" width="67" height="51" patternUnits="userSpaceOnUse">
+      <path fill="#e9ccff" d="M6 8h1v1H6zM17 25h2v2h-2zM38 5h1v1h-1zM56 18h1v1h-1zM43 29h1v1h-1zM1 39h1v1H1zM29 46h1v1h-1zM55 42h2v2h-2z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h160v80H0z"/>
+  <path fill="#bb4ad2" opacity=".28" d="M0 56 39 40h20L145 0h15v9L72 43H61L0 72zM62 80l72-36h26v10L90 80z"/>
+  <path fill="url(#stars)" d="M0 0h160v80H0z"/>
+  <g transform="translate(114 28) rotate(-17)">
+    <circle r="18" fill="url(#planet)"/>
+    <path fill="#ffe199" opacity=".45" d="M-16-8h32l1 3h-34zM-12-13h24l2 2h-28z"/>
+    <path fill="#ffafec" d="M-18-4C-59 6 59 6 18-4v-2C82 10-82 10-18-6z"/>
+  </g>
+  <g transform="translate(35 25)" shape-rendering="crispEdges">
+    <path fill="#ff3885" d="M7 20h15v9h-4v4h-5v4H6v4H0v-7h4v-8h3z"/>
+    <path fill="#ffe06d" d="M11 21h9v6h-5v4h-5v4H6v-7h5z"/>
+    <path fill="#211650" d="M0 12h7V9h12V6h5V3h8V0h9v9h-3v8h-3v5h-3v12h-4v7h-6v-8h-4v-5h-6v-6H7v-4H0z"/>
+    <path fill="#f6f4ff" d="M2 14h6v-3h13V8h5V5h8V2h5v5h-3v8h-4v5h-3v12h-3v6h-2v-9h-4v-4h-5v-5h-4v-4H2z"/>
+    <path fill="#a79cf5" d="M14 19h8v-3h4v4h-3v5h-8zM26 22h3v10h-3z"/>
+    <path fill="#f64869" d="M2 14h6v-3h6v5H2zM24 29h5v4h-3v5h-2zM14 22h4v4h-4z"/>
+    <path fill="#264396" d="M22 12h3V9h7v7h-3v3h-7z"/>
+    <path fill="#62efff" d="M23 12h3v-2h5v3h-3v3h-5z"/>
+  </g>
+  <path fill="#fff8d9" d="M27 13h2v-2h1v2h2v1h-2v2h-1v-2h-2zM96 62h3v-3h1v3h3v1h-3v3h-1v-3h-3zM141 48h2v-2h1v2h2v1h-2v2h-1v-2h-2z"/>
+</svg>

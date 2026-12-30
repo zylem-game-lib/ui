@@ -1,20 +1,31 @@
 import { Show, splitProps, type JSX } from 'solid-js';
+import { Dynamic } from 'solid-js/web';
 
 export type ButtonVariant = 'default' | 'primary' | 'active' | 'danger' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
-export interface ButtonProps
-  extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
+export type ButtonProps = {
+  variant?: ButtonVariant | undefined;
+  size?: ButtonSize | undefined;
   /** Icon drawn before the label. Omitted, the button is label only. */
   icon?: JSX.Element | undefined;
-  /**
-   * Checkbox-like toggle. Electric blue while on, and exposed as `aria-pressed`.
-   * Pass `false` while off so the button still announces itself.
-   */
-  on?: boolean | undefined;
-}
+} & (
+  | (JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
+      as?: 'button';
+      /** Checkbox-like toggle. Pass false while off to retain aria-pressed. */
+      on?: boolean | undefined;
+      download?: never;
+      href?: never;
+    })
+  | (Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, 'download'> & {
+      /** Native link for router navigation or file downloads. */
+      as: 'a';
+      download?: string | boolean | undefined;
+      /** Temporarily remove the destination and skip click handlers. */
+      disabled?: boolean | undefined;
+      on?: never;
+    })
+);
 
 /**
  * HyperGlass button: squared Aqua-like bevel with glass depth. Variants map
@@ -26,14 +37,32 @@ export interface ButtonProps
  * `@zylem/ui/styles.css`), selected via `data-variant` / `data-size`.
  */
 export function Button(props: ButtonProps) {
-  const [local, rest] = splitProps(props, ['variant', 'size', 'class', 'children', 'icon', 'on']);
+  const [local, rest] = splitProps(props, [
+    'as', 'variant', 'size', 'class', 'children', 'icon', 'on', 'href', 'download', 'disabled',
+  ]);
+  const disabledLink = () => local.as === 'a' && local.disabled;
+  const download = () => {
+    if (disabledLink() || local.download === false) return undefined;
+    return local.download === true ? '' : local.download;
+  };
   return (
-    <button
-      type="button"
+    <Dynamic
+      component={local.as ?? 'button'}
+      type={local.as === 'a' ? undefined : 'button'}
+      disabled={local.as === 'a' ? undefined : local.disabled}
+      href={disabledLink() ? undefined : local.href}
+      download={download()}
       class={local.class ? `zylem-button ${local.class}` : 'zylem-button'}
       data-variant={local.variant ?? 'default'}
       data-size={local.size ?? 'md'}
       {...rest}
+      {...(disabledLink() && {
+        role: 'link' as const,
+        'aria-disabled': true,
+        'data-disabled': '',
+        tabIndex: -1,
+        onClick: (event: MouseEvent) => event.preventDefault(),
+      })}
       data-on={local.on ? '' : undefined}
       aria-pressed={local.on === undefined ? undefined : local.on}
     >
@@ -43,6 +72,6 @@ export function Button(props: ButtonProps) {
         </span>
       </Show>
       {local.children}
-    </button>
+    </Dynamic>
   );
 }

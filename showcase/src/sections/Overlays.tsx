@@ -10,6 +10,7 @@ import {
   SearchInput,
   Tooltip,
 } from '../../../src/components';
+import { ProjectWizardDemo } from '../demos/ProjectWizardDemo';
 
 export function Overlays() {
   const [dialogOpen, setDialogOpen] = createSignal(false);
@@ -27,7 +28,7 @@ export function Overlays() {
             <Button variant="ghost">Hover for tooltip</Button>
           </Tooltip>
           <DropdownMenu
-            trigger={<Button icon={<ChevronDown />}>File</Button>}
+            trigger={<><ChevronDown aria-hidden="true" />File</>}
             items={[
               { id: 'new', label: 'New', shortcut: '⌘N', onSelect: () => setLastAction('New') },
               { id: 'open', label: 'Open...', shortcut: '⌘O', onSelect: () => setLastAction('Open') },
@@ -56,6 +57,8 @@ export function Overlays() {
           <Progress label="Loading" indeterminate value={40} />
         </div>
       </div>
+
+      <ProjectWizardDemo />
 
       <Dialog
         open={dialogOpen()}

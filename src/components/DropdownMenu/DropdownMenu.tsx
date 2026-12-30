@@ -3,6 +3,7 @@ import Check from 'lucide-solid/icons/check';
 import { For, Show } from 'solid-js';
 import type { JSX } from 'solid-js';
 import { createDismissGuard, useLayer } from '../../layers';
+import type { ButtonSize, ButtonVariant } from '../Button/Button';
 
 export interface DropdownMenuItemConfig {
   id: string;
@@ -27,12 +28,14 @@ export interface DropdownMenuItemConfig {
 }
 
 export interface DropdownMenuProps {
-  /** Trigger element; rendered inside a Kobalte trigger button. */
+  /** Label or icon for the trigger. The menu renders the button itself. */
   trigger: JSX.Element;
   items: DropdownMenuItemConfig[];
   placement?: 'bottom-start' | 'bottom-end' | 'bottom' | 'top-start' | 'top-end' | 'top' | 'right-start' | 'left-start';
-  /** Class applied to the trigger button. */
+  /** Replaces the default button class for custom chrome such as WindowControls. */
   triggerClass?: string;
+  triggerVariant?: ButtonVariant;
+  triggerSize?: ButtonSize;
   /** Accessible name when the trigger content is only an icon. */
   triggerLabel?: string;
 }
@@ -118,7 +121,9 @@ export function DropdownMenu(props: DropdownMenuProps) {
     <KDropdownMenu.Root placement={props.placement ?? 'bottom-start'}>
       <KDropdownMenu.Trigger
         ref={layer.anchorRef}
-        class={props.triggerClass}
+        class={props.triggerClass ?? 'zylem-button'}
+        data-variant={props.triggerVariant ?? 'default'}
+        data-size={props.triggerSize ?? 'md'}
         aria-label={props.triggerLabel}
         title={props.triggerLabel}
       >

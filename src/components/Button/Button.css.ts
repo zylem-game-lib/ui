@@ -19,6 +19,7 @@ globalStyle('.zylem-button', {
 	cursor: 'pointer',
 	userSelect: 'none',
 	whiteSpace: 'nowrap',
+	textDecoration: 'none',
 	borderRadius: vars.radii.button,
 	border: '1px solid rgba(150, 210, 255, 0.55)',
 	color: '#F4FAFF',
@@ -54,6 +55,10 @@ globalStyle('.zylem-button:focus-visible', {
 globalStyle('.zylem-button[disabled], .zylem-button[data-disabled]', {
 	opacity: 0.45,
 	cursor: 'not-allowed',
+});
+
+globalStyle('a.zylem-button[data-disabled]', {
+	pointerEvents: 'none',
 });
 
 // Variants

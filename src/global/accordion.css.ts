@@ -17,12 +17,26 @@ globalStyle('.zylem-accordion', {
 
 // The header is a heading element; its UA margins would open gaps around the
 // trigger, and differ by heading level.
-globalStyle('.accordion-header', {
+globalStyle('.accordion-header, .accordion-header-row', {
   position: 'sticky',
   top: 0,
   zIndex: 1,
   display: 'flex',
   margin: 0,
+});
+
+globalStyle('.accordion-header-row > .accordion-header', {
+  position: 'static',
+  flex: 1,
+  minWidth: 0,
+});
+
+globalStyle('.accordion-actions', {
+  display: 'flex',
+  alignItems: 'center',
+  gap: vars.spacing.xs,
+  paddingInlineEnd: vars.spacing.sm,
+  background: 'rgba(18, 29, 44, 0.95)',
 });
 
 globalStyle('.accordion-item', {
@@ -48,6 +62,8 @@ globalStyle('.accordion-item[data-expanded]', {
 globalStyle('.accordion-trigger', {
   boxSizing: 'border-box',
   width: '100%',
+  minWidth: 0,
+  overflowWrap: 'anywhere',
   flex: 1,
   padding: `${vars.spacing.sm} ${vars.spacing.md}`,
   display: 'flex',
@@ -70,11 +86,14 @@ globalStyle('.accordion-trigger:hover', {
   background: 'rgba(26, 43, 64, 0.97)',
 });
 
-globalStyle('.accordion-trigger[data-expanded]', {
-  background:
-    'linear-gradient(180deg, rgba(29, 49, 74, 0.97), rgba(19, 34, 53, 0.97))',
-  color: '#F4FAFF',
-});
+globalStyle(
+  '.accordion-trigger[data-expanded], .accordion-item[data-expanded] > .accordion-header-row > .accordion-actions',
+  {
+    background:
+      'linear-gradient(180deg, rgba(29, 49, 74, 0.97), rgba(19, 34, 53, 0.97))',
+    color: '#F4FAFF',
+  },
+);
 
 globalStyle('.accordion-trigger:focus-visible', {
   boxShadow: vars.effects.focusRing,
@@ -102,7 +121,7 @@ globalStyle('.zylem-accordion--stack .accordion-item[data-expanded]', {
 });
 
 // The parent scrolls, so headers must not pin over the sections above them.
-globalStyle('.zylem-accordion--stack .accordion-header', {
+globalStyle('.zylem-accordion--stack .accordion-header, .zylem-accordion--stack .accordion-header-row', {
   position: 'static',
 });
 

@@ -87,3 +87,12 @@ globalStyle('.zylem-panel-body', {
 globalStyle('.zylem-panel-body--flush', {
   padding: 0,
 });
+
+globalStyle('.zylem-panel-body--inset', {
+  position: 'relative',
+  margin: vars.spacing.sm,
+  borderRadius: vars.radii.control,
+  overflow: 'hidden',
+  background: 'rgba(4,12,20,0.4)',
+  boxShadow: vars.effects.shadowInset,
+});

@@ -50,3 +50,16 @@ globalStyle('.zylem-badge[data-tone="neutral"]', {
     'linear-gradient(180deg, rgba(60, 80, 105, 0.6), rgba(26, 31, 39, 0.85))',
   color: vars.colors.text,
 });
+
+globalStyle('.zylem-badge[data-recency="day"]', {
+  color: `color-mix(in srgb, ${vars.colors.primary} 45%, white)`,
+});
+
+globalStyle('.zylem-badge[data-recency="week"]', {
+  color: `color-mix(in srgb, ${vars.colors.primary} 70%, white)`,
+});
+
+globalStyle('.zylem-badge[data-recency="month"]', { color: vars.colors.primary });
+globalStyle('.zylem-badge[data-recency="year"]', {
+  color: `color-mix(in srgb, ${vars.colors.primary} 35%, ${vars.colors.textSecondary})`,
+});

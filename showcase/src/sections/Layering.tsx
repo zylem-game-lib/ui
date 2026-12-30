@@ -118,7 +118,7 @@ export function Layering() {
               <Button variant="ghost">Hover me</Button>
             </Tooltip>
             <DropdownMenu
-              trigger={<Button icon={<ChevronDown />}>Menu</Button>}
+              trigger={<><ChevronDown aria-hidden="true" />Menu</>}
               items={[
                 { id: 'a', label: 'Menu tier — 5000' },
                 { id: 'b', label: 'Above the tooltip' },
@@ -222,7 +222,7 @@ export function Layering() {
             <Button variant="ghost">Hover me</Button>
           </Tooltip>
           <DropdownMenu
-            trigger={<Button icon={<ChevronDown />}>Menu</Button>}
+            trigger={<><ChevronDown aria-hidden="true" />Menu</>}
             items={[{ id: 'a', label: 'Above the card, never clipped' }]}
           />
           <MenuButton

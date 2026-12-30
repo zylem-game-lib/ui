@@ -6,7 +6,7 @@ import Pencil from 'lucide-solid/icons/pencil';
 import Pipette from 'lucide-solid/icons/pipette';
 import Square from 'lucide-solid/icons/square';
 import SquareDashed from 'lucide-solid/icons/square-dashed';
-import { type Component, type JSX } from 'solid-js';
+import { type Component, createMemo, type JSX } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import { ToolbarButton } from '../ToolbarButton/ToolbarButton';
 
@@ -57,10 +57,18 @@ export const ART_TOOLS: readonly ArtTool[] = [
   'move',
 ];
 
+/** A consumer-defined tool that shares the built-in toolbar treatment. */
+export interface CustomArtTool {
+  id: string;
+  label: string;
+  icon: Component<{ class: string; 'data-tool': string }>;
+  shortcut?: string;
+}
+
 export interface ToolButtonProps {
-  tool: ArtTool;
+  tool: ArtTool | CustomArtTool;
   /** Tooltip / accessible name; defaults to the tool's label. */
-  label?: string;
+  label?: string | undefined;
   /** Keyboard shortcut shown after the label in the tooltip, e.g. `B`. */
   shortcut?: string;
   selected?: boolean;
@@ -74,9 +82,16 @@ export interface ToolButtonProps {
  * `ToolbarButton`, with the tool's lucide icon and label filled in.
  */
 export function ToolButton(props: ToolButtonProps) {
+  const tool = createMemo<CustomArtTool>(() => {
+    const id = props.tool;
+    return typeof id === 'string'
+      ? { id, label: ART_TOOL_LABELS[id], icon: ART_TOOL_ICONS[id] }
+      : id;
+  });
   const label = () => {
-    const base = props.label ?? ART_TOOL_LABELS[props.tool];
-    return props.shortcut ? `${base} (${props.shortcut})` : base;
+    const base = props.label ?? tool().label;
+    const shortcut = props.shortcut ?? tool().shortcut;
+    return shortcut ? `${base} (${shortcut})` : base;
   };
   return (
     <ToolbarButton
@@ -87,7 +102,7 @@ export function ToolButton(props: ToolButtonProps) {
       onClick={props.onClick}
       class={props.class ? `zylem-tool-btn ${props.class}` : 'zylem-tool-btn'}
     >
-      <Dynamic component={ART_TOOL_ICONS[props.tool]} class="zylem-icon" data-tool={props.tool} />
+      <Dynamic component={tool().icon} class="zylem-icon" data-tool={tool().id} />
     </ToolbarButton>
   );
 }

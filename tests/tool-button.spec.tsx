@@ -1,4 +1,5 @@
 import { fireEvent, render } from '@solidjs/testing-library';
+import { createSignal } from 'solid-js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LayerProvider } from '../src/layers';
 import { ToolbarButton } from '../src/components/ToolbarButton/ToolbarButton';
@@ -32,6 +33,27 @@ describe('ToolButton', () => {
       </LayerProvider>
     ));
     expect(container.querySelector('button')?.getAttribute('aria-label')).toBe('Pencil (B)');
+  });
+
+  it('uses a custom icon, id and shortcut and honors label overrides', () => {
+    const onClick = vi.fn();
+    const [override, setOverride] = createSignal<string>();
+    const { container } = render(() => (
+      <ToolButton
+        tool={{ id: 'polygon', label: 'Polygon', shortcut: 'P', icon: (props) => <svg {...props} /> }}
+        selected
+        onClick={onClick}
+        label={override()}
+      />
+    ));
+    const button = container.querySelector('button')!;
+    expect(button.getAttribute('aria-label')).toBe('Polygon (P)');
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(button.querySelector('svg.zylem-icon[data-tool="polygon"]')).not.toBeNull();
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledOnce();
+    setOverride('Draw polygon');
+    expect(button.getAttribute('aria-label')).toBe('Draw polygon (P)');
   });
 
   it('is a toggle, pressed for the selected tool', () => {

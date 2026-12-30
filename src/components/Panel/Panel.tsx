@@ -14,6 +14,8 @@ export interface PanelProps
   window?: boolean;
   /** Remove body padding (for consoles, lists, etc.). */
   flush?: boolean;
+  /** Give the body a dark inset surface, keeping the header separate. */
+  inset?: boolean;
   /**
    * Drop the border, outer shadow, and background so the panel sits flush
    * inside an already-outlined region.
@@ -35,6 +37,7 @@ export function Panel(props: PanelProps) {
     'headerActions',
     'window',
     'flush',
+    'inset',
     'borderless',
     'bodyClass',
     'children',
@@ -64,7 +67,12 @@ export function Panel(props: PanelProps) {
         </div>
       </Show>
       <div
-        class={['zylem-panel-body', local.flush ? 'zylem-panel-body--flush' : '', local.bodyClass ?? '']
+        class={[
+          'zylem-panel-body',
+          local.flush ? 'zylem-panel-body--flush' : '',
+          local.inset ? 'zylem-panel-body--inset' : '',
+          local.bodyClass ?? '',
+        ]
           .filter(Boolean)
           .join(' ')}
       >

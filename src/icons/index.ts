@@ -1,4 +1,8 @@
 import type { Component } from 'solid-js';
+import FileOutput from 'lucide-solid/icons/file-output';
+import FolderOpen from 'lucide-solid/icons/folder-open';
+import Save from 'lucide-solid/icons/save';
+import Settings from 'lucide-solid/icons/settings';
 export * from './custom';
 import { createZylemIcon, type ZylemIconProps } from './create-icon';
 import {
@@ -38,6 +42,7 @@ export {
   ViewTopNode,
 } from './icon-nodes';
 export { createZylemIcon, type ZylemIconOptions, type ZylemIconProps } from './create-icon';
+export { FileOutput, FolderOpen, Save, Settings };
 
 export type CameraIcon = Component<ZylemIconProps>;
 

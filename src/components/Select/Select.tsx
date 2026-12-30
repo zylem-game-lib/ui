@@ -14,6 +14,7 @@ export interface SelectProps {
   value?: string;
   onChange?: (value: string | null) => void;
   label?: string;
+  error?: string | undefined;
   /** Accessible name when there is no visible `label`. */
   'aria-label'?: string;
   placeholder?: string;
@@ -43,6 +44,7 @@ export function Select(props: SelectProps) {
       placeholder={props.placeholder}
       disabled={props.disabled}
       name={props.name}
+      validationState={props.error ? 'invalid' : 'valid'}
       itemComponent={(itemProps) => (
         <KSelect.Item item={itemProps.item} class="zylem-select-item">
           <KSelect.ItemLabel>{itemProps.item.rawValue.label}</KSelect.ItemLabel>
@@ -59,6 +61,7 @@ export function Select(props: SelectProps) {
         ref={layer.anchorRef}
         class="zylem-field zylem-select-trigger"
         aria-label={props['aria-label']}
+        aria-invalid={props.error ? true : undefined}
       >
         <KSelect.Value<SelectOption> class="zylem-select-value">
           {(state) => state.selectedOption()?.label}
@@ -67,6 +70,9 @@ export function Select(props: SelectProps) {
           <ChevronDown aria-hidden="true" />
         </KSelect.Icon>
       </KSelect.Trigger>
+      <Show when={props.error}>
+        <KSelect.ErrorMessage class="zylem-field-error">{props.error}</KSelect.ErrorMessage>
+      </Show>
       <Show when={layer.mount()} keyed>
         {(mount) => (
           <KSelect.Portal mount={mount}>

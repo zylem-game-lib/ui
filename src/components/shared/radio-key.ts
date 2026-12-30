@@ -40,6 +40,8 @@ export function radioKey(
   }
   event.preventDefault();
   event.stopPropagation();
-  choices[next].focus();
-  choices[next].click();
+  const choice = choices[next];
+  if (!choice) return;
+  choice.focus();
+  choice.click();
 }

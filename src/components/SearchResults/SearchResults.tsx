@@ -54,18 +54,18 @@ export function SearchResults<G extends SearchResultGroup>(props: SearchResultsP
     event.stopPropagation();
     switch (event.key) {
       case 'Home':
-        rows[0].focus();
+        rows[0]?.focus();
         break;
       case 'End':
-        rows[rows.length - 1].focus();
+        rows[rows.length - 1]?.focus();
         break;
       case 'ArrowDown':
         if (index + 1 === rows.length) props.onBoundary?.('end');
-        else rows[index + 1].focus();
+        else rows[index + 1]?.focus();
         break;
       case 'ArrowUp':
         if (index === 0) props.onBoundary?.('start');
-        else rows[index - 1].focus();
+        else rows[index - 1]?.focus();
         break;
     }
   }

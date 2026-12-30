@@ -38,7 +38,10 @@ export function FilePicker(props: FilePickerProps) {
     input.value = '';
     if (!files.length || props.disabled) return;
     if (props.multiple) props.onPick(files);
-    else props.onPick(files[0]);
+    else {
+      const file = files[0];
+      if (file) props.onPick(file);
+    }
   };
   return (
     <>

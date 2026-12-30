@@ -147,7 +147,9 @@ function PaletteGrid(props: ColorPaletteProps) {
   });
 
   onMount(() => {
-    const observer = new ResizeObserver(([entry]) => {
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
       setColumns(Math.max(1, Math.floor(entry.contentRect.width / STEP)));
       setHeight(entry.contentRect.height);
     });
@@ -226,7 +228,7 @@ function PaletteGrid(props: ColorPaletteProps) {
         >
           <For each={visible()}>
             {(index) => {
-              const color = () => index < leading() ? TRANSPARENT : props.colors[index - leading()];
+              const color = () => index < leading() ? TRANSPARENT : (props.colors[index - leading()] ?? TRANSPARENT);
               const tabIndex = () => index === tabStop() ? 0 : -1;
               const onFocus = () => setFocus(index);
               return (

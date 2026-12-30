@@ -46,7 +46,7 @@ export function WizardDialog(props: WizardDialogProps) {
 /** A fresh navigation state for each opening, including after an external close. */
 function WizardSession(props: WizardDialogProps) {
   const formId = createUniqueId();
-  const [stepId, setStepId] = createSignal(props.steps[0].id);
+  const [stepId, setStepId] = createSignal(props.steps[0]?.id ?? '');
   const index = createMemo(() =>
     Math.max(0, props.steps.findIndex((step) => step.id === stepId())),
   );
@@ -57,7 +57,10 @@ function WizardSession(props: WizardDialogProps) {
     event.preventDefault();
     if (!canAdvance()) return;
     if (last()) props.onFinish();
-    else setStepId(props.steps[index() + 1].id);
+    else {
+      const next = props.steps[index() + 1];
+      if (next) setStepId(next.id);
+    }
   };
 
   return (
@@ -84,7 +87,10 @@ function WizardSession(props: WizardDialogProps) {
             <Button
               icon={<ChevronLeft />}
               disabled={props.busy}
-              onClick={() => setStepId(props.steps[index() - 1].id)}
+              onClick={() => {
+                const previous = props.steps[index() - 1];
+                if (previous) setStepId(previous.id);
+              }}
             >
               Back
             </Button>

@@ -36,7 +36,7 @@ export function AnchorGrid(props: AnchorGridProps) {
     >
       <For each={SCREEN_ANCHORS}>
         {(anchor) => {
-          const label = anchor[0].toUpperCase() + anchor.slice(1).replace('-', ' ');
+          const label = anchor.charAt(0).toUpperCase() + anchor.slice(1).replace('-', ' ');
           return (
             <button
               type="button"

@@ -29,8 +29,14 @@ export function Slider(props: SliderProps) {
     <KSlider.Root
       class={props.class ? `zylem-slider-root ${props.class}` : 'zylem-slider-root'}
       value={props.value !== undefined ? [props.value] : undefined}
-      onChange={(values) => props.onChange?.(values[0])}
-      onChangeEnd={(values) => props.onCommit?.(values[0])}
+      onChange={(values) => {
+        const next = values[0];
+        if (next !== undefined) props.onChange?.(next);
+      }}
+      onChangeEnd={(values) => {
+        const next = values[0];
+        if (next !== undefined) props.onCommit?.(next);
+      }}
       minValue={props.minValue}
       maxValue={props.maxValue}
       step={props.step}
